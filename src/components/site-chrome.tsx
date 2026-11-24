@@ -272,14 +272,12 @@ export function Nav() {
         </nav>
 
         <div className="flex shrink-0 items-center gap-2">
-          <a
-            href={WHATSAPP}
-            target="_blank"
-            rel="noreferrer"
+          <Link
+            to="/contact"
             className="accent-button rounded-full px-4 py-2.5 text-[10px] font-semibold uppercase motion-reduce:transition-none sm:px-5 sm:text-[11px]"
           >
             Plan my trip
-          </a>
+          </Link>
           <button
             type="button"
             className={`inline-flex h-11 w-11 items-center justify-center rounded-full border md:hidden ${

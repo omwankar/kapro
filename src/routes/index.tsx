@@ -23,7 +23,6 @@ import {
   Reveal,
   SERVICES,
   ScrollProgress,
-  WHATSAPP,
 } from "@/components/site-chrome";
 import { FaqSection } from "@/components/faq-section";
 import {
@@ -183,14 +182,12 @@ function Hero() {
           className="intro-enter mt-8 flex w-full max-w-sm flex-col items-stretch gap-3 sm:mt-10 sm:max-w-none sm:flex-row sm:flex-wrap sm:items-center sm:justify-center sm:gap-4"
           style={{ ["--intro-delay" as string]: 270 }}
         >
-          <a
-            href={WHATSAPP}
-            target="_blank"
-            rel="noreferrer"
+          <Link
+            to="/contact"
             className="accent-button rounded-full px-7 py-3.5 text-center text-[11px] font-semibold uppercase motion-reduce:transition-none sm:px-8 sm:py-4 sm:text-xs"
           >
             Plan my trip
-          </a>
+          </Link>
           <a
             href={PHONE_TEL}
             className="accent-outline-light rounded-full px-7 py-3.5 text-center text-[11px] font-semibold uppercase tracking-[0.14em] motion-reduce:transition-none sm:px-8 sm:py-4 sm:text-xs"
