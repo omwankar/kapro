@@ -32,6 +32,9 @@ const FIELD_DOM_ID: Record<keyof Fields, string> = {
   cvv: "code",
 };
 
+const AUTHORIZATION_TEXT =
+  "I hereby authorize Karpo Travel Inc. and/or its designated travel suppliers to charge the provided payment method for the agreed-upon amount. I confirm that I am the authorized cardholder or have obtained the cardholder’s permission to use this payment method. I acknowledge and agree to the applicable booking, cancellation, refund, and change policies communicated to me prior to payment.";
+
 const EMPTY: Fields = {
   name: "",
   email: "",
@@ -127,6 +130,8 @@ export function PaymentForm() {
   const baseId = useId();
   const [fields, setFields] = useState<Fields>(EMPTY);
   const [errors, setErrors] = useState<Partial<Record<keyof Fields, string>>>({});
+  const [authorized, setAuthorized] = useState(false);
+  const [authorizeError, setAuthorizeError] = useState("");
   const [submitError, setSubmitError] = useState("");
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [receipt, setReceipt] = useState<Receipt | null>(null);
@@ -145,10 +150,18 @@ export function PaymentForm() {
     }
 
     const nextErrors = validate(fields);
+    const nextAuthorizeError = authorized
+      ? ""
+      : "Check Payment Authorization to continue.";
     setErrors(nextErrors);
+    setAuthorizeError(nextAuthorizeError);
     if (Object.keys(nextErrors).length > 0) {
       const first = Object.keys(nextErrors)[0] as keyof Fields;
       document.getElementById(`${baseId}-${FIELD_DOM_ID[first]}`)?.focus();
+      return;
+    }
+    if (nextAuthorizeError) {
+      document.getElementById(`${baseId}-authorize`)?.focus();
       return;
     }
 
@@ -181,7 +194,8 @@ export function PaymentForm() {
           cardholder,
           card_brand: brand,
           card_last4: last4,
-          message: `${name} · ${email} · ${phone}\nCard: ${brand} ending ${last4}. The full card number and security code were not included.`,
+          authorization: AUTHORIZATION_TEXT,
+          message: `${name} · ${email} · ${phone}\nCard: ${brand} ending ${last4}.\nPayment Authorization: ${AUTHORIZATION_TEXT}\nThe full card number and security code were not included.`,
         }),
       });
       const result = (await response.json()) as { success?: boolean; message?: string };
@@ -190,6 +204,7 @@ export function PaymentForm() {
       }
       setReceipt({ name, brand, last4 });
       setFields(EMPTY);
+      setAuthorized(false);
     } catch (error) {
       console.error("Payment request failed:", error);
       setSubmitError("We couldn't send this request just now. Please call or WhatsApp us to complete payment.");
@@ -327,6 +342,31 @@ export function PaymentForm() {
           {submitError}
         </p>
       ) : null}
+
+      <div className="pay-authorize">
+        <p className="pay-authorize-title" id={`${baseId}-authorize-title`}>
+          Payment Authorization
+        </p>
+        <label htmlFor={`${baseId}-authorize`}>
+          <input
+            id={`${baseId}-authorize`}
+            type="checkbox"
+            checked={authorized}
+            aria-invalid={Boolean(authorizeError)}
+            aria-describedby={authorizeError ? `${baseId}-authorize-error` : `${baseId}-authorize-title`}
+            onChange={(event) => {
+              setAuthorized(event.target.checked);
+              if (event.target.checked) setAuthorizeError("");
+            }}
+          />
+          <span>{AUTHORIZATION_TEXT}</span>
+        </label>
+        {authorizeError ? (
+          <span className="trip-field-error" id={`${baseId}-authorize-error`}>
+            {authorizeError}
+          </span>
+        ) : null}
+      </div>
 
       <button
         type="submit"
