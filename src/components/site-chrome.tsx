@@ -431,6 +431,7 @@ function pathnameIsHero(pathname: string) {
     pathname === "/" ||
     pathname === "/about" ||
     pathname === "/contact" ||
+    pathname === "/pay" ||
     pathname.startsWith("/services/") ||
     pathname.startsWith("/destinations/")
   );

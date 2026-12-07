@@ -41,6 +41,13 @@ export const PAGE_META = {
     path: "/contact",
     ogImage: "/og/contact.jpg",
   },
+  pay: {
+    title: "Pay for Your Trip | Karpo Travel Inc.",
+    description:
+      "Submit a card payment request to Karpo Travel Inc. for a quoted trip. A travel specialist confirms the charge with you.",
+    path: "/pay",
+    ogImage: "/og/contact.jpg",
+  },
   services: {
     title: "Travel Services | Karpo Travel Inc.",
     description:
@@ -416,6 +423,21 @@ export const CONTACT_FAQ = [
     a: "Flights, hotels, vacations, cruises, cars and visa assistance.",
   },
 ] as const;
+
+export function payGraphJsonLd() {
+  return {
+    "@context": "https://schema.org",
+    "@graph": [
+      organizationJsonLd(),
+      websiteJsonLd(),
+      webPageJsonLd(PAGE_META.pay),
+      breadcrumbJsonLd([
+        { name: "Home", path: "/" },
+        { name: "Pay", path: "/pay" },
+      ]),
+    ],
+  };
+}
 
 export function contactGraphJsonLd() {
   return {

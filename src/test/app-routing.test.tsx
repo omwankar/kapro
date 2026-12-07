@@ -11,4 +11,12 @@ describe("App routing", () => {
 
     expect(matches.at(-1)?.routeId).not.toBe(rootRouteId);
   });
+
+  it("matches the payment page at /pay", () => {
+    const router = createRouter({ routeTree });
+
+    const matches = router.matchRoutes("/pay");
+
+    expect(matches.at(-1)?.routeId).toBe("/pay");
+  });
 });
